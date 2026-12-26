@@ -52,7 +52,7 @@ Only the `chromium` project is currently enabled in `playwright.config.ts`; `fir
 
 The repo includes Playwright's test agents for [Claude Code](https://claude.com/claude-code), created by `npx playwright init-agents --loop=claude`:
 
-- **planner** explores the app in a real browser and writes a Markdown test plan to `specs/`
+- **planner** explores the app in a real browser and writes a Markdown test plan to `specs/` (example: [`specs/problem-user.md`](specs/problem-user.md))
 - **generator** turns a plan into specs
 - **healer** debugs failing tests and fixes them
 
