@@ -1,4 +1,4 @@
-# playwright-saucedemo-e2e
+# playwright-typescript-e2e-framework
 
 Playwright + TypeScript E2E suite for https://www.saucedemo.com, using the Page Object Model. See README.md for structure and coverage.
 

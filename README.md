@@ -1,4 +1,6 @@
-# playwright-saucedemo-e2e
+# playwright-typescript-e2e-framework
+
+[![Playwright Tests](https://github.com/jenciso22/playwright-typescript-e2e-framework/actions/workflows/playwright.yml/badge.svg)](https://github.com/jenciso22/playwright-typescript-e2e-framework/actions/workflows/playwright.yml)
 
 End-to-end test suite for [saucedemo.com](https://www.saucedemo.com), built with Playwright, TypeScript, and the Page Object Model.
 
