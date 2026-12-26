@@ -1,0 +1,61 @@
+# playwright-saucedemo-e2e
+
+End-to-end test suite for [saucedemo.com](https://www.saucedemo.com), built with Playwright, TypeScript, and the Page Object Model.
+
+## Setup
+
+```bash
+npm install
+npx playwright install --with-deps
+```
+
+Optionally, create a `.env` file to point at a different environment:
+
+```
+BASE_URL=https://www.saucedemo.com
+```
+
+## Running tests
+
+```bash
+npm test          # run the full suite (chromium)
+npm run test:headed
+npm run test:ui    # Playwright's interactive UI runner
+npm run report     # open the last HTML report
+npm run typecheck  # tsc -p . — no test run
+```
+
+Only the `chromium` project is currently enabled in `playwright.config.ts`; `firefox` and `webkit` are configured but commented out.
+
+## Structure
+
+- **`pages/`** — Page Object classes, one per SauceDemo page, extending `BasePage`. `pages/components/navHeader.ts` models the header (burger menu, logout, cart link/badge) shared by every page once a user is logged in.
+- **`fixtures/baseTest.ts`** — a custom `test` extending Playwright's base test with one fixture per page object. `authenticatedPage` opens a browser context pre-loaded with a saved login session; `cartPage`, `checkoutStepOnePage`, `checkoutStepTwoPage`, `checkoutCompletePage`, and `loggedInPage` all derive from it, so any test that requests several of them together is guaranteed to share the same logged-in session.
+- **`tests/auth.setup.ts`** — runs once before the other specs (see the `setup` project's `dependencies` in `playwright.config.ts`), logs in as `standard_user`, and saves the session to `playwright/.auth/user.json` (gitignored) for `authenticatedPage` to reuse.
+- **`test-data/`** — shared fixture data: demo user credentials (`users.ts`), product names (`products.ts`).
+- **`utils/`** — small shared helpers, e.g. `currency.ts` for parsing `"$29.99"`-style price strings.
+- **`config/auth.ts`** — the storage-state file path, shared by the setup script and the `authenticatedPage` fixture.
+
+## Test coverage
+
+| Spec | Covers |
+|---|---|
+| `loginSauce.spec.ts` | Valid/invalid/empty login, locked-out user, unauthenticated route access |
+| `inventory.spec.ts` | Sorting, cart badge updates |
+| `cart.spec.ts` | Adding/removing items, continue shopping |
+| `checkout.spec.ts` | Full checkout flow, validation errors, cancel flows |
+| `e2e.spec.ts` | One full journey (real login → purchase → logout) as a canary for the whole critical path |
+
+## AI test agents
+
+The repo includes Playwright's test agents for [Claude Code](https://claude.com/claude-code), created by `npx playwright init-agents --loop=claude`:
+
+- **planner** explores the app in a real browser and writes a Markdown test plan to `specs/`
+- **generator** turns a plan into specs
+- **healer** debugs failing tests and fixes them
+
+They use the `playwright-test` MCP server (`.mcp.json`) and start from `tests/seed.spec.ts`. Project conventions for AI-written tests are in `CLAUDE.md`. Example prompt: *"Use the playwright-test-planner agent to plan tests for problem_user, save to specs/problem-user.md"*.
+
+## CI
+
+`.github/workflows/playwright.yml` runs `npm run typecheck`, installs browsers, then runs the suite on push/PR to `main`/`master`, uploading the HTML report as an artifact.

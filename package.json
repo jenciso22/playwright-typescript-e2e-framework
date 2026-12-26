@@ -1,0 +1,29 @@
+{
+  "name": "playwright-saucedemo-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "typecheck": "tsc -p ."
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "e2e",
+    "page-object-model",
+    "saucedemo",
+    "test-automation"
+  ],
+  "author": "jenciso22",
+  "license": "MIT",
+  "description": "Playwright + TypeScript E2E test suite for saucedemo.com using the Page Object Model",
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^26.2.0",
+    "dotenv": "^17.4.2",
+    "typescript": "^7.0.2"
+  }
+}
