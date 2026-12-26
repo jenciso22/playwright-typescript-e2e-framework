@@ -9,7 +9,8 @@
     "test:ui": "playwright test --ui",
     "report": "playwright show-report",
     "lint": "oxlint",
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p .",
+    "prepare": "husky"
   },
   "keywords": [
     "playwright",
@@ -27,7 +28,12 @@
     "@types/node": "^26.2.0",
     "dotenv": "^17.4.2",
     "eslint-plugin-playwright": "^2.12.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
     "oxlint": "^1.99.0",
     "typescript": "^7.0.2"
+  },
+  "lint-staged": {
+    "*.{ts,js,mjs,cjs}": "oxlint"
   }
 }

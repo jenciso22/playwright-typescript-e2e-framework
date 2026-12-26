@@ -7,7 +7,7 @@ Playwright + TypeScript E2E suite for https://www.saucedemo.com, using the Page 
 - `npm test`: run the suite (the `setup` project logs in first, then `chromium`)
 - `npx playwright test tests/<file>.spec.ts`: run one spec
 - `npm run test:smoke`: run only the `@smoke` tests
-- `npm run lint` and `npm run typecheck`: run both after any change; CI runs them too
+- `npm run lint` and `npm run typecheck`: run both after any change; the pre-commit hook and CI run them too. Don't bypass the hook with `--no-verify`.
 
 ## Test conventions (follow these when writing or fixing tests)
 

@@ -69,6 +69,8 @@ Tests on the critical path (login, add to cart, checkout, the full journey) are 
 
 `npm run lint` runs [Oxlint](https://oxc.rs) with [`eslint-plugin-playwright`](https://github.com/playwright-community/eslint-plugin-playwright) loaded as a JS plugin (`.oxlintrc.json`). It catches missing `await`s, `test.only`, `waitForTimeout`, non-web-first assertions and more. Oxlint is used instead of ESLint because the project is on TypeScript 7, which `typescript-eslint` doesn't support yet.
 
+A **pre-commit hook** ([husky](https://typicode.github.io/husky/) + [lint-staged](https://github.com/lint-staged/lint-staged)) runs Oxlint on the staged files and then the type check, and blocks the commit if either fails. It's installed automatically by `npm install`. Tests aren't part of the hook; CI runs them.
+
 ## CI
 
 `.github/workflows/playwright.yml` lints, type-checks and installs Chromium, then:
