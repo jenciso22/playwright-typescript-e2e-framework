@@ -1,6 +1,7 @@
 # playwright-typescript-e2e-framework
 
 [![Playwright Tests](https://github.com/jenciso22/playwright-typescript-e2e-framework/actions/workflows/playwright.yml/badge.svg)](https://github.com/jenciso22/playwright-typescript-e2e-framework/actions/workflows/playwright.yml)
+[![Test report](https://img.shields.io/badge/test%20report-latest-blue)](https://jenciso22.github.io/playwright-typescript-e2e-framework/)
 
 End-to-end test suite for [saucedemo.com](https://www.saucedemo.com), built with Playwright, TypeScript, and the Page Object Model.
 
@@ -20,10 +21,12 @@ BASE_URL=https://www.saucedemo.com
 ## Running tests
 
 ```bash
-npm test          # run the full suite (chromium)
+npm test           # run the full suite (chromium)
+npm run test:smoke # only the @smoke tests (critical path)
 npm run test:headed
 npm run test:ui    # Playwright's interactive UI runner
 npm run report     # open the last HTML report
+npm run lint       # Oxlint with eslint-plugin-playwright
 npm run typecheck  # tsc -p . — no test run
 ```
 
@@ -58,6 +61,19 @@ The repo includes Playwright's test agents for [Claude Code](https://claude.com/
 
 They use the `playwright-test` MCP server (`.mcp.json`) and start from `tests/seed.spec.ts`. Project conventions for AI-written tests are in `CLAUDE.md`. Example prompt: *"Use the playwright-test-planner agent to plan tests for problem_user, save to specs/problem-user.md"*.
 
+## Tags
+
+Tests on the critical path (login, add to cart, checkout, the full journey) are tagged `@smoke` with Playwright's `tag` option. Run them with `npm run test:smoke`.
+
+## Linting
+
+`npm run lint` runs [Oxlint](https://oxc.rs) with [`eslint-plugin-playwright`](https://github.com/playwright-community/eslint-plugin-playwright) loaded as a JS plugin (`.oxlintrc.json`). It catches missing `await`s, `test.only`, `waitForTimeout`, non-web-first assertions and more. Oxlint is used instead of ESLint because the project is on TypeScript 7, which `typescript-eslint` doesn't support yet.
+
 ## CI
 
-`.github/workflows/playwright.yml` runs `npm run typecheck`, installs browsers, then runs the suite on push/PR to `main`/`master`, uploading the HTML report as an artifact.
+`.github/workflows/playwright.yml` lints, type-checks and installs Chromium, then:
+
+- **Pull requests** run only the `@smoke` tests, for fast feedback.
+- **Pushes to `main`** run the full suite and publish the HTML report to GitHub Pages: **[latest test report](https://jenciso22.github.io/playwright-typescript-e2e-framework/)**. It's published even when tests fail, so failures can be inspected with their traces.
+
+The report is also uploaded as a workflow artifact on every run.

@@ -3,7 +3,7 @@ import { products } from '../test-data/products';
 
 test.describe('Cart Tests', () => {
 
-  test('items added from inventory appear in the cart', async ({ loggedInPage, cartPage }) => {
+  test('items added from inventory appear in the cart', { tag: '@smoke' }, async ({ loggedInPage, cartPage }) => {
     await loggedInPage.open();
     await loggedInPage.addItemToCart(products.backpack);
     await loggedInPage.addItemToCart(products.bikeLight);

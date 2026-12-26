@@ -11,7 +11,7 @@ test.describe('Checkout Tests', () => {
     await cartPage.checkout();
   });
 
-  test('completes checkout with valid information', async ({
+  test('completes checkout with valid information', { tag: '@smoke' }, async ({
     authenticatedPage,
     checkoutStepOnePage,
     checkoutStepTwoPage,

@@ -1,4 +1,4 @@
-import { type Page, type Locator } from '@playwright/test';
+import { type Locator } from '@playwright/test';
 import { BasePage } from './basePage';
 import { NavHeader } from './components/navHeader';
 import { parseCurrency } from '../utils/currency';
@@ -14,10 +14,6 @@ export class InventoryPage extends BasePage {
   /** The label of the currently selected sort option, e.g. "Name (A to Z)" */
   readonly itemNames = this.inventoryItems.locator('[data-test="inventory-item-name"]');
   readonly activeSortOption = this.page.locator('[data-test="active-option"]');
-
-  constructor(page: Page) {
-    super(page);
-  }
 
   async open(): Promise<void> {
     await this.goto('/inventory.html');

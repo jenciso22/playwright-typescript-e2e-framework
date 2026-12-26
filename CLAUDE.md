@@ -6,7 +6,8 @@ Playwright + TypeScript E2E suite for https://www.saucedemo.com, using the Page 
 
 - `npm test`: run the suite (the `setup` project logs in first, then `chromium`)
 - `npx playwright test tests/<file>.spec.ts`: run one spec
-- `npm run typecheck`: run this after any change; CI runs it too
+- `npm run test:smoke`: run only the `@smoke` tests
+- `npm run lint` and `npm run typecheck`: run both after any change; CI runs them too
 
 ## Test conventions (follow these when writing or fixing tests)
 
@@ -19,6 +20,7 @@ Playwright + TypeScript E2E suite for https://www.saucedemo.com, using the Page 
 - **Locator preference:** `[data-test="..."]` (SauceDemo has these almost everywhere), then `getByRole`/`getByPlaceholder`. No CSS class or XPath selectors.
 - **Data:** usernames and the password come from `test-data/users.ts`, product names from `test-data/products.ts`. Add new entries there rather than hard-coding strings in specs. Parse prices with `utils/currency.ts`.
 - **Assertions:** use web-first assertions (`await expect(locator).toHaveText(...)`). No `waitForTimeout`.
+- **Tags:** tag a test `{ tag: '@smoke' }` only if it covers the critical path (login, add to cart, checkout).
 - **Naming:** specs go in `tests/<area>.spec.ts`, with a `test.describe('<Area> Tests')` block and test titles in plain-English sentences (e.g. `'removing an item from the cart'`). Add to an existing spec when the area already has one.
 
 ## AI test agents

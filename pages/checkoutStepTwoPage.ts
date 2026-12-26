@@ -1,4 +1,3 @@
-import { type Page } from '@playwright/test';
 import { BasePage } from './basePage';
 import { NavHeader } from './components/navHeader';
 import { parseCurrency } from '../utils/currency';
@@ -11,10 +10,6 @@ export class CheckoutStepTwoPage extends BasePage {
   readonly totalLabel = this.page.locator('[data-test="total-label"]');
   readonly finishButton = this.page.locator('[data-test="finish"]');
   readonly cancelButton = this.page.locator('[data-test="cancel"]');
-
-  constructor(page: Page) {
-    super(page);
-  }
 
   async open(): Promise<void> {
     await this.goto('/checkout-step-two.html');

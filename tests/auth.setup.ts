@@ -1,4 +1,4 @@
-import { test as setup } from '@playwright/test';
+import { test as setup, expect } from '@playwright/test';
 import { LoginPage } from '../pages/loginPage';
 import { InventoryPage } from '../pages/inventoryPage';
 import { users, PASSWORD } from '../test-data/users';
@@ -16,7 +16,7 @@ for (const { username, path } of sessions) {
 
     await loginPage.open();
     await loginPage.login(username, PASSWORD);
-    await inventoryPage.title.waitFor();
+    await expect(inventoryPage.title).toBeVisible();
 
     await page.context().storageState({ path });
   });

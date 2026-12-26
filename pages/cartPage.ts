@@ -1,4 +1,4 @@
-import { type Page, type Locator } from '@playwright/test';
+import { type Locator } from '@playwright/test';
 import { BasePage } from './basePage';
 import { NavHeader } from './components/navHeader';
 import { toSlug } from '../utils/slug';
@@ -9,10 +9,6 @@ export class CartPage extends BasePage {
   readonly cartItems = this.page.locator('[data-test="inventory-item"]');
   readonly checkoutButton = this.page.locator('[data-test="checkout"]');
   readonly continueShoppingButton = this.page.locator('[data-test="continue-shopping"]');
-
-  constructor(page: Page) {
-    super(page);
-  }
 
   async open(): Promise<void> {
     await this.goto('/cart.html');

@@ -14,7 +14,7 @@ import { customers } from '../test-data/customers';
  */
 test.describe('E2E Tests', () => {
 
-  test('completes a full purchase journey from login to logout', async ({ page, loginPage, inventoryPage }) => {
+  test('completes a full purchase journey from login to logout', { tag: '@smoke' }, async ({ page, loginPage, inventoryPage }) => {
     const cartPage = new CartPage(page);
     const checkoutStepOnePage = new CheckoutStepOnePage(page);
     const checkoutStepTwoPage = new CheckoutStepTwoPage(page);

@@ -3,7 +3,7 @@ import { users, PASSWORD, invalidCredentials } from '../test-data/users';
 
 test.describe('Login Tests', () => {
 
-  test('login with valid credentials', async ({ page, loginPage, inventoryPage }) => {
+  test('login with valid credentials', { tag: '@smoke' }, async ({ page, loginPage, inventoryPage }) => {
     await loginPage.open();
     await loginPage.login(users.standard, PASSWORD);
     await expect(page).toHaveURL('/inventory.html');

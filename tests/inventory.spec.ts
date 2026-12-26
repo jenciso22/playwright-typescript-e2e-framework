@@ -2,7 +2,7 @@ import { test, expect } from '../fixtures/baseTest';
 import type { SortOption } from '../pages/inventoryPage';
 import { products, productImageKeys, type ProductName } from '../test-data/products';
 
-const alphabetical = Object.values(products).sort((a, b) => a.localeCompare(b));
+const alphabetical = Object.values(products).toSorted((a, b) => a.localeCompare(b));
 
 const nameSorts: { option: SortOption; label: string; compare: (a: string, b: string) => number }[] = [
   { option: 'az', label: 'name A to Z', compare: (a, b) => a.localeCompare(b) },
@@ -21,7 +21,7 @@ test.describe('Inventory Tests', () => {
       await loggedInPage.open();
       await loggedInPage.sortBy(option);
       const names = await loggedInPage.getItemNames();
-      expect(names).toEqual([...names].sort(compare));
+      expect(names).toEqual(names.toSorted(compare));
     });
   }
 
@@ -30,11 +30,11 @@ test.describe('Inventory Tests', () => {
       await loggedInPage.open();
       await loggedInPage.sortBy(option);
       const prices = await loggedInPage.getItemPrices();
-      expect(prices).toEqual([...prices].sort(compare));
+      expect(prices).toEqual(prices.toSorted(compare));
     });
   }
 
-  test('adding an item updates the cart badge', async ({ loggedInPage }) => {
+  test('adding an item updates the cart badge', { tag: '@smoke' }, async ({ loggedInPage }) => {
     await loggedInPage.open();
     await loggedInPage.addItemToCart(products.backpack);
     await expect(loggedInPage.nav.cartBadge).toHaveText('1');
@@ -44,7 +44,7 @@ test.describe('Inventory Tests', () => {
     await loggedInPage.open();
     await loggedInPage.addItemToCart(products.backpack);
     await loggedInPage.removeItemFromCart(products.backpack);
-    await expect(loggedInPage.nav.cartBadge).not.toBeVisible();
+    await expect(loggedInPage.nav.cartBadge).toBeHidden();
   });
 
 });
@@ -86,7 +86,7 @@ test.describe('Inventory Tests as problem_user', () => {
     test.fail(true, 'problem_user bug: the Z to A sort never reorders the list');
     await problemInventoryPage.open();
     await problemInventoryPage.sortBy('za');
-    await expect(problemInventoryPage.itemNames).toHaveText([...alphabetical].reverse());
+    await expect(problemInventoryPage.itemNames).toHaveText(alphabetical.toReversed());
     await problemInventoryPage.sortBy('az');
     await expect(problemInventoryPage.itemNames).toHaveText(alphabetical);
   });
@@ -110,7 +110,7 @@ test.describe('Inventory Tests as problem_user', () => {
       await expect(problemInventoryPage.removeButton(product)).toBeVisible();
 
       await problemInventoryPage.removeItemFromCart(product);
-      await expect(problemInventoryPage.nav.cartBadge).not.toBeVisible();
+      await expect(problemInventoryPage.nav.cartBadge).toBeHidden();
       await expect(problemInventoryPage.addToCartButton(product)).toBeVisible();
     });
   }
