@@ -11,6 +11,9 @@ export class InventoryPage extends BasePage {
   readonly title = this.page.locator('[data-test="title"]');
   readonly sortDropdown = this.page.locator('[data-test="product-sort-container"]');
   readonly inventoryItems = this.page.locator('[data-test="inventory-item"]');
+  /** The label of the currently selected sort option, e.g. "Name (A to Z)" */
+  readonly itemNames = this.inventoryItems.locator('[data-test="inventory-item-name"]');
+  readonly activeSortOption = this.page.locator('[data-test="active-option"]');
 
   constructor(page: Page) {
     super(page);
@@ -20,12 +23,16 @@ export class InventoryPage extends BasePage {
     await this.goto('/inventory.html');
   }
 
-  private addToCartButton(itemName: string): Locator {
+  addToCartButton(itemName: string): Locator {
     return this.page.locator(`[data-test="add-to-cart-${toSlug(itemName)}"]`);
   }
 
-  private removeButton(itemName: string): Locator {
+  removeButton(itemName: string): Locator {
     return this.page.locator(`[data-test="remove-${toSlug(itemName)}"]`);
+  }
+
+  productImage(itemName: string): Locator {
+    return this.page.locator(`[data-test="inventory-item-${toSlug(itemName)}-img"]`);
   }
 
   async addItemToCart(itemName: string): Promise<void> {
@@ -41,7 +48,7 @@ export class InventoryPage extends BasePage {
   }
 
   async getItemNames(): Promise<string[]> {
-    return this.inventoryItems.locator('[data-test="inventory-item-name"]').allTextContents();
+    return this.itemNames.allTextContents();
   }
 
   async getItemPrices(): Promise<number[]> {

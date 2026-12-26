@@ -2,15 +2,22 @@ import { test as setup } from '@playwright/test';
 import { LoginPage } from '../pages/loginPage';
 import { InventoryPage } from '../pages/inventoryPage';
 import { users, PASSWORD } from '../test-data/users';
-import { STORAGE_STATE_PATH } from '../config/auth';
+import { STORAGE_STATE_PATH, PROBLEM_USER_STORAGE_STATE_PATH } from '../config/auth';
 
-setup('authenticate as standard user', async ({ page }) => {
-  const loginPage = new LoginPage(page);
-  const inventoryPage = new InventoryPage(page);
+const sessions = [
+  { username: users.standard, path: STORAGE_STATE_PATH },
+  { username: users.problem, path: PROBLEM_USER_STORAGE_STATE_PATH },
+];
 
-  await loginPage.open();
-  await loginPage.login(users.standard, PASSWORD);
-  await inventoryPage.title.waitFor();
+for (const { username, path } of sessions) {
+  setup(`authenticate as ${username}`, async ({ page }) => {
+    const loginPage = new LoginPage(page);
+    const inventoryPage = new InventoryPage(page);
 
-  await page.context().storageState({ path: STORAGE_STATE_PATH });
-});
+    await loginPage.open();
+    await loginPage.login(username, PASSWORD);
+    await inventoryPage.title.waitFor();
+
+    await page.context().storageState({ path });
+  });
+}

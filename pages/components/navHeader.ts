@@ -16,6 +16,10 @@ export class NavHeader {
     return this.page.getByRole('button', { name: 'Logout' });
   }
 
+  get aboutLink(): Locator {
+    return this.page.locator('[data-test="about-sidebar-link"]');
+  }
+
   get cartLink(): Locator {
     return this.page.locator('[data-test="shopping-cart-link"]');
   }

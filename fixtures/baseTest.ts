@@ -5,7 +5,7 @@ import { CartPage } from '../pages/cartPage';
 import { CheckoutStepOnePage } from '../pages/checkoutStepOnePage';
 import { CheckoutStepTwoPage } from '../pages/checkoutStepTwoPage';
 import { CheckoutCompletePage } from '../pages/checkoutCompletePage';
-import { STORAGE_STATE_PATH } from '../config/auth';
+import { STORAGE_STATE_PATH, PROBLEM_USER_STORAGE_STATE_PATH } from '../config/auth';
 
 type Fixtures = {
   loginPage: LoginPage;
@@ -18,6 +18,10 @@ type Fixtures = {
   authenticatedPage: Page;
   /** Inventory page for a session that's already logged in as standard_user */
   loggedInPage: InventoryPage;
+  /** Page from a browser context already logged in as problem_user (the deliberately broken account) */
+  problemUserPage: Page;
+  /** Inventory page for a session that's already logged in as problem_user */
+  problemInventoryPage: InventoryPage;
 };
 
 export const test = base.extend<Fixtures>({
@@ -54,6 +58,17 @@ export const test = base.extend<Fixtures>({
 
   loggedInPage: async ({ authenticatedPage }, use) => {
     await use(new InventoryPage(authenticatedPage));
+  },
+
+  problemUserPage: async ({ browser }, use) => {
+    const context = await browser.newContext({ storageState: PROBLEM_USER_STORAGE_STATE_PATH });
+    const page = await context.newPage();
+    await use(page);
+    await context.close();
+  },
+
+  problemInventoryPage: async ({ problemUserPage }, use) => {
+    await use(new InventoryPage(problemUserPage));
   },
 });
 

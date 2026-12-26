@@ -14,6 +14,7 @@ Playwright + TypeScript E2E suite for https://www.saucedemo.com, using the Page 
 - **Use the fixtures, not `new XPage(page)`:**
   - Logged-out flows (login): `loginPage`, `inventoryPage` (on the plain `page`).
   - Logged-in flows: `loggedInPage` (inventory), `cartPage`, `checkoutStepOnePage`, `checkoutStepTwoPage`, `checkoutCompletePage`. (Exception: `tests/e2e.spec.ts` does a real login on the plain `page`, so it builds its page objects with `new XPage(page)`.) They share `authenticatedPage`, which already holds a `standard_user` session, so **don't log in again in these tests**. For URL assertions use `expect(authenticatedPage).toHaveURL(...)`.
+  - `problem_user` flows: `problemInventoryPage` (on `problemUserPage`, which holds a saved `problem_user` session). Assert the correct store behaviour and mark tests that hit a known bug with `test.fail(true, 'problem_user bug: ...')`.
 - **Locators live only in `pages/`.** Specs call page-object methods and getters. If a test needs an element that has no locator yet, add it to the right page object (header elements go in `pages/components/navHeader.ts`) and don't put a selector in the spec.
 - **Locator preference:** `[data-test="..."]` (SauceDemo has these almost everywhere), then `getByRole`/`getByPlaceholder`. No CSS class or XPath selectors.
 - **Data:** usernames and the password come from `test-data/users.ts`, product names from `test-data/products.ts`. Add new entries there rather than hard-coding strings in specs. Parse prices with `utils/currency.ts`.
