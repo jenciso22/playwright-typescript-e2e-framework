@@ -1,5 +1,6 @@
 import { test, expect } from '../fixtures/baseTest';
 import { products } from '../test-data/products';
+import { customers } from '../test-data/customers';
 
 test.describe('Checkout Tests', () => {
 
@@ -16,7 +17,7 @@ test.describe('Checkout Tests', () => {
     checkoutStepTwoPage,
     checkoutCompletePage,
   }) => {
-    await checkoutStepOnePage.fillInfo('John', 'Doe', '12345');
+    await checkoutStepOnePage.fillInfo(customers.default);
     await checkoutStepOnePage.continue();
 
     const subtotal = await checkoutStepTwoPage.getSubtotal();
@@ -46,7 +47,7 @@ test.describe('Checkout Tests', () => {
     checkoutStepOnePage,
     checkoutStepTwoPage,
   }) => {
-    await checkoutStepOnePage.fillInfo('John', 'Doe', '12345');
+    await checkoutStepOnePage.fillInfo(customers.default);
     await checkoutStepOnePage.continue();
     await checkoutStepTwoPage.cancel();
     await expect(authenticatedPage).toHaveURL('/inventory.html');

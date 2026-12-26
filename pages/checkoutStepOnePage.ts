@@ -1,6 +1,7 @@
 import { type Page } from '@playwright/test';
 import { BasePage } from './basePage';
 import { NavHeader } from './components/navHeader';
+import type { Customer } from '../test-data/customers';
 
 export class CheckoutStepOnePage extends BasePage {
   readonly nav = new NavHeader(this.page);
@@ -18,7 +19,7 @@ export class CheckoutStepOnePage extends BasePage {
     await this.goto('/checkout-step-one.html');
   }
 
-  async fillInfo(firstName: string, lastName: string, postalCode: string): Promise<void> {
+  async fillInfo({ firstName, lastName, postalCode }: Customer): Promise<void> {
     await this.firstNameInput.fill(firstName);
     await this.lastNameInput.fill(lastName);
     await this.postalCodeInput.fill(postalCode);

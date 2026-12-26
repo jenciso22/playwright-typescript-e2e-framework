@@ -2,6 +2,7 @@ import { type Page, type Locator } from '@playwright/test';
 import { BasePage } from './basePage';
 import { NavHeader } from './components/navHeader';
 import { parseCurrency } from '../utils/currency';
+import { toSlug } from '../utils/slug';
 
 export type SortOption = 'az' | 'za' | 'lohi' | 'hilo';
 
@@ -20,17 +21,11 @@ export class InventoryPage extends BasePage {
   }
 
   private addToCartButton(itemName: string): Locator {
-    const slug = this.toSlug(itemName);
-    return this.page.locator(`[data-test="add-to-cart-${slug}"]`);
+    return this.page.locator(`[data-test="add-to-cart-${toSlug(itemName)}"]`);
   }
 
   private removeButton(itemName: string): Locator {
-    const slug = this.toSlug(itemName);
-    return this.page.locator(`[data-test="remove-${slug}"]`);
-  }
-
-  private toSlug(itemName: string): string {
-    return itemName.toLowerCase().replace(/\s+/g, '-');
+    return this.page.locator(`[data-test="remove-${toSlug(itemName)}"]`);
   }
 
   async addItemToCart(itemName: string): Promise<void> {
@@ -42,13 +37,7 @@ export class InventoryPage extends BasePage {
   }
 
   async sortBy(option: SortOption): Promise<void> {
-    const valueMap: Record<SortOption, string> = {
-      az: 'az',
-      za: 'za',
-      lohi: 'lohi',
-      hilo: 'hilo',
-    };
-    await this.sortDropdown.selectOption(valueMap[option]);
+    await this.sortDropdown.selectOption(option);
   }
 
   async getItemNames(): Promise<string[]> {

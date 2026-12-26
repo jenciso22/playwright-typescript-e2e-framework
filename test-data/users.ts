@@ -1,5 +1,8 @@
 export const PASSWORD = 'secret_sauce';
 
+/** Credentials that don't match any account, for negative login tests */
+export const invalidCredentials = { username: 'invalid_user', password: 'invalid_password' } as const;
+
 export const users = {
   standard: 'standard_user',
   lockedOut: 'locked_out_user',

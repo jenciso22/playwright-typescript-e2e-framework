@@ -1,6 +1,7 @@
 import { type Page, type Locator } from '@playwright/test';
 import { BasePage } from './basePage';
 import { NavHeader } from './components/navHeader';
+import { toSlug } from '../utils/slug';
 
 export class CartPage extends BasePage {
   readonly nav = new NavHeader(this.page);
@@ -18,8 +19,7 @@ export class CartPage extends BasePage {
   }
 
   private removeButton(itemName: string): Locator {
-    const slug = itemName.toLowerCase().replace(/\s+/g, '-');
-    return this.page.locator(`[data-test="remove-${slug}"]`);
+    return this.page.locator(`[data-test="remove-${toSlug(itemName)}"]`);
   }
 
   async removeItem(itemName: string): Promise<void> {
