@@ -79,3 +79,7 @@ A **pre-commit hook** ([husky](https://typicode.github.io/husky/) + [lint-staged
 - **Pushes to `main`** run the full suite and publish the HTML report to GitHub Pages: **[latest test report](https://jenciso22.github.io/playwright-typescript-e2e-framework/)**. It's published even when tests fail, so failures can be inspected with their traces.
 
 The report is also uploaded as a workflow artifact on every run.
+
+## Related
+
+API counterpart: [playwright-api-testing-framework](https://github.com/jenciso22/playwright-api-testing-framework), the same conventions applied to REST API testing.
